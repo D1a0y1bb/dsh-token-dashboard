@@ -8,6 +8,7 @@
  * decode, and a misspelt config key was ignored without a word.
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 import { eventCollector, sanitizeConfig } from '../lib/index.js'
@@ -74,4 +75,12 @@ test('an empty string is rejected rather than accepted as a path', () => {
   const clean = sanitizeConfig({ home: '' }, message => messages.push(message))
   assert.equal(clean.home, undefined)
   assert.equal(messages.length, 1)
+})
+
+test('the manifest declares the DSH version this build was checked on', () => {
+  // Without engines.dsh DSH loads the plugin on any version without a word.
+  // The range was verified against the running 0.3.0-rc.4.
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.engines.dsh, '^0.3.0-rc.4')
+  assert.equal(manifest.engines.node, '>=22')
 })

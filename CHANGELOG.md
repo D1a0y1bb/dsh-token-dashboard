@@ -7,6 +7,19 @@
 > 其中若干缺陷是同一轮迭代里引入的。本日志按实际发布时间记录，不合并、不美化，
 > 以便任何人都能看清每个版本改了什么、为什么改。
 
+## [1.2.2] - 2026-12-21
+
+### 变更
+
+- **声明支持的 DSH 版本。** `package.json` 的 `engines.dsh` 设为 `^0.3.0-rc.4`。此前没有这一项，
+  DSH 的兼容性检查对任何版本都放行。已在 DSH 0.3.0-rc.4 上复核：`include:token-dashboard`
+  为 active，`settings.section` 的 `token-dashboard` occupant 为 active，账本从 855 会话 /
+  103,037 次调用 / 26.63B token 长到 1,039 / 133,726 / 35.06B，`created_at>0` 1,039/1,039。
+- 0.2.1-rc.2 到 0.3.0-rc.4 之间的 16 个升级指引逐条看过，没有影响本插件的接口改动
+  （会话格式仍为 v4；`api-session/activity`、`connection.fetch.register`、`settings.section`、
+  `ctx.locale.register` 都在；React 19 对只使用 `createElement` 与 hooks 的客户端无影响）。
+- 无代码变更。
+
 ## [1.2.1] - 2026-10-27
 
 ### 修复

@@ -184,6 +184,9 @@ Agent 或热的投影缓存才肯服务一个会话。历史会话两者都没�
 
 在 profile 目录建好 `node_modules` 链接后，**完全退出并重开 DSH** 才会生效。
 
+`package.json` 的 `engines.dsh` 声明支持 `^0.3.0-rc.4`。DSH 的插件兼容性检查读这一项：
+版本不在范围内会被直接拒绝并说明原因，而不是静默出错。已在 DSH 0.3.0-rc.4 上复核通过。
+
 ## 配置
 
 配置写在 profile 的 `cordis.patch.yml` 里，覆盖 `token-dashboard` 这一行。全部可选。
