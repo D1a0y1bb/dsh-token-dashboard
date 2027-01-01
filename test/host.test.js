@@ -79,8 +79,8 @@ test('an empty string is rejected rather than accepted as a path', () => {
 
 test('the manifest declares the DSH version this build was checked on', () => {
   // Without engines.dsh DSH loads the plugin on any version without a word.
-  // The range was verified against the running 0.3.0-rc.4.
+  // The range was verified against the running 0.4.1-alpha.2.
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.4')
+  assert.equal(manifest.engines.dsh, '^0.4.1-alpha.2')
   assert.equal(manifest.engines.node, '>=22')
 })
